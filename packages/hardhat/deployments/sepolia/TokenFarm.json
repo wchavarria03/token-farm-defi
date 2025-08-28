@@ -1,0 +1,604 @@
+{
+  "address": "0xce23d84e74838904449EfD8FEEEbc2B60539B20F",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract DappToken",
+          "name": "_dappToken",
+          "type": "address"
+        },
+        {
+          "internalType": "contract LPToken",
+          "name": "_lpToken",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AmountMustBeGreaterThanZero",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BalanceMustBeGreaterThanZero",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NoRewardsToClaim",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UserNotStaking",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "Deposit",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "RewardsClaimed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "RewardsDistributed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "Withdraw",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "REWARD_PER_BLOCK",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "claimRewards",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "dappToken",
+      "outputs": [
+        {
+          "internalType": "contract DappToken",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "deposit",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "distributeRewardsAll",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lpToken",
+      "outputs": [
+        {
+          "internalType": "contract LPToken",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "name",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "stakers",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "stakingBalance",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "lastCheckpoint",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "pendingRewards",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "hasStaked",
+          "type": "bool"
+        },
+        {
+          "internalType": "bool",
+          "name": "isStaking",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "stakersList",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalStakingBalance",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "withdraw",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x043a7f4d2c4a8c9c7ee881f6602b82428889a31c6bda10a572c9d6d2b6e4c9cd",
+  "receipt": {
+    "to": null,
+    "from": "0x43308eB6470bE6464de961827B9244776a768B7F",
+    "contractAddress": "0xce23d84e74838904449EfD8FEEEbc2B60539B20F",
+    "transactionIndex": 124,
+    "gasUsed": "825559",
+    "logsBloom": "0x00000000000000000008000000000000000000000000000000800040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000001000000000000000000000000000000000000020000000000000000000800000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000020000000000000000000000000000000000000000000000000000000080000000000",
+    "blockHash": "0x4d5735b95cf444ea04c378ddce58120604bcb72c638994ce51924be685dd7189",
+    "transactionHash": "0x043a7f4d2c4a8c9c7ee881f6602b82428889a31c6bda10a572c9d6d2b6e4c9cd",
+    "logs": [
+      {
+        "transactionIndex": 124,
+        "blockNumber": 9079714,
+        "transactionHash": "0x043a7f4d2c4a8c9c7ee881f6602b82428889a31c6bda10a572c9d6d2b6e4c9cd",
+        "address": "0xce23d84e74838904449EfD8FEEEbc2B60539B20F",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x00000000000000000000000043308eb6470be6464de961827b9244776a768b7f"
+        ],
+        "data": "0x",
+        "logIndex": 227,
+        "blockHash": "0x4d5735b95cf444ea04c378ddce58120604bcb72c638994ce51924be685dd7189"
+      }
+    ],
+    "blockNumber": 9079714,
+    "cumulativeGasUsed": "10541443",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0x962a2d70C5198EefF5d5b9c22b10F73644D1F195",
+    "0x7b5bCf41A3BA492D9f3c47f810C1f85fCB7bf97E"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "1a8f8a6c949a76770b1e7360cf083cdf",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"contract DappToken\",\"name\":\"_dappToken\",\"type\":\"address\"},{\"internalType\":\"contract LPToken\",\"name\":\"_lpToken\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"AmountMustBeGreaterThanZero\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"BalanceMustBeGreaterThanZero\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"NoRewardsToClaim\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ReentrancyGuardReentrantCall\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"UserNotStaking\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Deposit\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"RewardsClaimed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"totalAmount\",\"type\":\"uint256\"}],\"name\":\"RewardsDistributed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Withdraw\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"REWARD_PER_BLOCK\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"claimRewards\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"dappToken\",\"outputs\":[{\"internalType\":\"contract DappToken\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_amount\",\"type\":\"uint256\"}],\"name\":\"deposit\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"distributeRewardsAll\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lpToken\",\"outputs\":[{\"internalType\":\"contract LPToken\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"name\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"stakers\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"stakingBalance\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"lastCheckpoint\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"pendingRewards\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"hasStaked\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"isStaking\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"stakersList\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalStakingBalance\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"withdraw\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}],\"ReentrancyGuardReentrantCall()\":[{\"details\":\"Unauthorized reentrant call.\"}]},\"kind\":\"dev\",\"methods\":{\"deposit(uint256)\":{\"params\":{\"_amount\":\"Cantidad de tokens LP a depositar.\"}},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"title\":\"Proportional Token Farm\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"claimRewards()\":{\"notice\":\"Reclama recompensas pendientes.\"},\"deposit(uint256)\":{\"notice\":\"Deposita tokens LP para staking.\"},\"distributeRewardsAll()\":{\"notice\":\"Distribuye recompensas a todos los usuarios en staking.\"},\"withdraw()\":{\"notice\":\"Retira todos los tokens LP en staking.\"}},\"notice\":\"Una granja de staking donde las recompensas se distribuyen proporcionalmente al total stakeado.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/TokenFarm.sol\":\"TokenFarm\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/interfaces/draft-IERC6093.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (interfaces/draft-IERC6093.sol)\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Standard ERC20 Errors\\n * Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC20 tokens.\\n */\\ninterface IERC20Errors {\\n    /**\\n     * @dev Indicates an error related to the current `balance` of a `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     * @param balance Current balance for the interacting account.\\n     * @param needed Minimum amount required to perform a transfer.\\n     */\\n    error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed);\\n\\n    /**\\n     * @dev Indicates a failure with the token `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     */\\n    error ERC20InvalidSender(address sender);\\n\\n    /**\\n     * @dev Indicates a failure with the token `receiver`. Used in transfers.\\n     * @param receiver Address to which tokens are being transferred.\\n     */\\n    error ERC20InvalidReceiver(address receiver);\\n\\n    /**\\n     * @dev Indicates a failure with the `spender`\\u2019s `allowance`. Used in transfers.\\n     * @param spender Address that may be allowed to operate on tokens without being their owner.\\n     * @param allowance Amount of tokens a `spender` is allowed to operate with.\\n     * @param needed Minimum amount required to perform a transfer.\\n     */\\n    error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed);\\n\\n    /**\\n     * @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.\\n     * @param approver Address initiating an approval operation.\\n     */\\n    error ERC20InvalidApprover(address approver);\\n\\n    /**\\n     * @dev Indicates a failure with the `spender` to be approved. Used in approvals.\\n     * @param spender Address that may be allowed to operate on tokens without being their owner.\\n     */\\n    error ERC20InvalidSpender(address spender);\\n}\\n\\n/**\\n * @dev Standard ERC721 Errors\\n * Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC721 tokens.\\n */\\ninterface IERC721Errors {\\n    /**\\n     * @dev Indicates that an address can't be an owner. For example, `address(0)` is a forbidden owner in EIP-20.\\n     * Used in balance queries.\\n     * @param owner Address of the current owner of a token.\\n     */\\n    error ERC721InvalidOwner(address owner);\\n\\n    /**\\n     * @dev Indicates a `tokenId` whose `owner` is the zero address.\\n     * @param tokenId Identifier number of a token.\\n     */\\n    error ERC721NonexistentToken(uint256 tokenId);\\n\\n    /**\\n     * @dev Indicates an error related to the ownership over a particular token. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     * @param tokenId Identifier number of a token.\\n     * @param owner Address of the current owner of a token.\\n     */\\n    error ERC721IncorrectOwner(address sender, uint256 tokenId, address owner);\\n\\n    /**\\n     * @dev Indicates a failure with the token `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     */\\n    error ERC721InvalidSender(address sender);\\n\\n    /**\\n     * @dev Indicates a failure with the token `receiver`. Used in transfers.\\n     * @param receiver Address to which tokens are being transferred.\\n     */\\n    error ERC721InvalidReceiver(address receiver);\\n\\n    /**\\n     * @dev Indicates a failure with the `operator`\\u2019s approval. Used in transfers.\\n     * @param operator Address that may be allowed to operate on tokens without being their owner.\\n     * @param tokenId Identifier number of a token.\\n     */\\n    error ERC721InsufficientApproval(address operator, uint256 tokenId);\\n\\n    /**\\n     * @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.\\n     * @param approver Address initiating an approval operation.\\n     */\\n    error ERC721InvalidApprover(address approver);\\n\\n    /**\\n     * @dev Indicates a failure with the `operator` to be approved. Used in approvals.\\n     * @param operator Address that may be allowed to operate on tokens without being their owner.\\n     */\\n    error ERC721InvalidOperator(address operator);\\n}\\n\\n/**\\n * @dev Standard ERC1155 Errors\\n * Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC1155 tokens.\\n */\\ninterface IERC1155Errors {\\n    /**\\n     * @dev Indicates an error related to the current `balance` of a `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     * @param balance Current balance for the interacting account.\\n     * @param needed Minimum amount required to perform a transfer.\\n     * @param tokenId Identifier number of a token.\\n     */\\n    error ERC1155InsufficientBalance(address sender, uint256 balance, uint256 needed, uint256 tokenId);\\n\\n    /**\\n     * @dev Indicates a failure with the token `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     */\\n    error ERC1155InvalidSender(address sender);\\n\\n    /**\\n     * @dev Indicates a failure with the token `receiver`. Used in transfers.\\n     * @param receiver Address to which tokens are being transferred.\\n     */\\n    error ERC1155InvalidReceiver(address receiver);\\n\\n    /**\\n     * @dev Indicates a failure with the `operator`\\u2019s approval. Used in transfers.\\n     * @param operator Address that may be allowed to operate on tokens without being their owner.\\n     * @param owner Address of the current owner of a token.\\n     */\\n    error ERC1155MissingApprovalForAll(address operator, address owner);\\n\\n    /**\\n     * @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.\\n     * @param approver Address initiating an approval operation.\\n     */\\n    error ERC1155InvalidApprover(address approver);\\n\\n    /**\\n     * @dev Indicates a failure with the `operator` to be approved. Used in approvals.\\n     * @param operator Address that may be allowed to operate on tokens without being their owner.\\n     */\\n    error ERC1155InvalidOperator(address operator);\\n\\n    /**\\n     * @dev Indicates an array length mismatch between ids and values in a safeBatchTransferFrom operation.\\n     * Used in batch transfers.\\n     * @param idsLength Length of the array of token identifiers\\n     * @param valuesLength Length of the array of token amounts\\n     */\\n    error ERC1155InvalidArrayLength(uint256 idsLength, uint256 valuesLength);\\n}\\n\",\"keccak256\":\"0x60c65f701957fdd6faea1acb0bb45825791d473693ed9ecb34726fdfaa849dd7\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/ERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/ERC20.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC20} from \\\"./IERC20.sol\\\";\\nimport {IERC20Metadata} from \\\"./extensions/IERC20Metadata.sol\\\";\\nimport {Context} from \\\"../../utils/Context.sol\\\";\\nimport {IERC20Errors} from \\\"../../interfaces/draft-IERC6093.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC20} interface.\\n *\\n * This implementation is agnostic to the way tokens are created. This means\\n * that a supply mechanism has to be added in a derived contract using {_mint}.\\n *\\n * TIP: For a detailed writeup see our guide\\n * https://forum.openzeppelin.com/t/how-to-implement-erc20-supply-mechanisms/226[How\\n * to implement supply mechanisms].\\n *\\n * The default value of {decimals} is 18. To change this, you should override\\n * this function so it returns a different value.\\n *\\n * We have followed general OpenZeppelin Contracts guidelines: functions revert\\n * instead returning `false` on failure. This behavior is nonetheless\\n * conventional and does not conflict with the expectations of ERC20\\n * applications.\\n *\\n * Additionally, an {Approval} event is emitted on calls to {transferFrom}.\\n * This allows applications to reconstruct the allowance for all accounts just\\n * by listening to said events. Other implementations of the EIP may not emit\\n * these events, as it isn't required by the specification.\\n */\\nabstract contract ERC20 is Context, IERC20, IERC20Metadata, IERC20Errors {\\n    mapping(address account => uint256) private _balances;\\n\\n    mapping(address account => mapping(address spender => uint256)) private _allowances;\\n\\n    uint256 private _totalSupply;\\n\\n    string private _name;\\n    string private _symbol;\\n\\n    /**\\n     * @dev Sets the values for {name} and {symbol}.\\n     *\\n     * All two of these values are immutable: they can only be set once during\\n     * construction.\\n     */\\n    constructor(string memory name_, string memory symbol_) {\\n        _name = name_;\\n        _symbol = symbol_;\\n    }\\n\\n    /**\\n     * @dev Returns the name of the token.\\n     */\\n    function name() public view virtual returns (string memory) {\\n        return _name;\\n    }\\n\\n    /**\\n     * @dev Returns the symbol of the token, usually a shorter version of the\\n     * name.\\n     */\\n    function symbol() public view virtual returns (string memory) {\\n        return _symbol;\\n    }\\n\\n    /**\\n     * @dev Returns the number of decimals used to get its user representation.\\n     * For example, if `decimals` equals `2`, a balance of `505` tokens should\\n     * be displayed to a user as `5.05` (`505 / 10 ** 2`).\\n     *\\n     * Tokens usually opt for a value of 18, imitating the relationship between\\n     * Ether and Wei. This is the default value returned by this function, unless\\n     * it's overridden.\\n     *\\n     * NOTE: This information is only used for _display_ purposes: it in\\n     * no way affects any of the arithmetic of the contract, including\\n     * {IERC20-balanceOf} and {IERC20-transfer}.\\n     */\\n    function decimals() public view virtual returns (uint8) {\\n        return 18;\\n    }\\n\\n    /**\\n     * @dev See {IERC20-totalSupply}.\\n     */\\n    function totalSupply() public view virtual returns (uint256) {\\n        return _totalSupply;\\n    }\\n\\n    /**\\n     * @dev See {IERC20-balanceOf}.\\n     */\\n    function balanceOf(address account) public view virtual returns (uint256) {\\n        return _balances[account];\\n    }\\n\\n    /**\\n     * @dev See {IERC20-transfer}.\\n     *\\n     * Requirements:\\n     *\\n     * - `to` cannot be the zero address.\\n     * - the caller must have a balance of at least `value`.\\n     */\\n    function transfer(address to, uint256 value) public virtual returns (bool) {\\n        address owner = _msgSender();\\n        _transfer(owner, to, value);\\n        return true;\\n    }\\n\\n    /**\\n     * @dev See {IERC20-allowance}.\\n     */\\n    function allowance(address owner, address spender) public view virtual returns (uint256) {\\n        return _allowances[owner][spender];\\n    }\\n\\n    /**\\n     * @dev See {IERC20-approve}.\\n     *\\n     * NOTE: If `value` is the maximum `uint256`, the allowance is not updated on\\n     * `transferFrom`. This is semantically equivalent to an infinite approval.\\n     *\\n     * Requirements:\\n     *\\n     * - `spender` cannot be the zero address.\\n     */\\n    function approve(address spender, uint256 value) public virtual returns (bool) {\\n        address owner = _msgSender();\\n        _approve(owner, spender, value);\\n        return true;\\n    }\\n\\n    /**\\n     * @dev See {IERC20-transferFrom}.\\n     *\\n     * Emits an {Approval} event indicating the updated allowance. This is not\\n     * required by the EIP. See the note at the beginning of {ERC20}.\\n     *\\n     * NOTE: Does not update the allowance if the current allowance\\n     * is the maximum `uint256`.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` and `to` cannot be the zero address.\\n     * - `from` must have a balance of at least `value`.\\n     * - the caller must have allowance for ``from``'s tokens of at least\\n     * `value`.\\n     */\\n    function transferFrom(address from, address to, uint256 value) public virtual returns (bool) {\\n        address spender = _msgSender();\\n        _spendAllowance(from, spender, value);\\n        _transfer(from, to, value);\\n        return true;\\n    }\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from `from` to `to`.\\n     *\\n     * This internal function is equivalent to {transfer}, and can be used to\\n     * e.g. implement automatic token fees, slashing mechanisms, etc.\\n     *\\n     * Emits a {Transfer} event.\\n     *\\n     * NOTE: This function is not virtual, {_update} should be overridden instead.\\n     */\\n    function _transfer(address from, address to, uint256 value) internal {\\n        if (from == address(0)) {\\n            revert ERC20InvalidSender(address(0));\\n        }\\n        if (to == address(0)) {\\n            revert ERC20InvalidReceiver(address(0));\\n        }\\n        _update(from, to, value);\\n    }\\n\\n    /**\\n     * @dev Transfers a `value` amount of tokens from `from` to `to`, or alternatively mints (or burns) if `from`\\n     * (or `to`) is the zero address. All customizations to transfers, mints, and burns should be done by overriding\\n     * this function.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function _update(address from, address to, uint256 value) internal virtual {\\n        if (from == address(0)) {\\n            // Overflow check required: The rest of the code assumes that totalSupply never overflows\\n            _totalSupply += value;\\n        } else {\\n            uint256 fromBalance = _balances[from];\\n            if (fromBalance < value) {\\n                revert ERC20InsufficientBalance(from, fromBalance, value);\\n            }\\n            unchecked {\\n                // Overflow not possible: value <= fromBalance <= totalSupply.\\n                _balances[from] = fromBalance - value;\\n            }\\n        }\\n\\n        if (to == address(0)) {\\n            unchecked {\\n                // Overflow not possible: value <= totalSupply or value <= fromBalance <= totalSupply.\\n                _totalSupply -= value;\\n            }\\n        } else {\\n            unchecked {\\n                // Overflow not possible: balance + value is at most totalSupply, which we know fits into a uint256.\\n                _balances[to] += value;\\n            }\\n        }\\n\\n        emit Transfer(from, to, value);\\n    }\\n\\n    /**\\n     * @dev Creates a `value` amount of tokens and assigns them to `account`, by transferring it from address(0).\\n     * Relies on the `_update` mechanism\\n     *\\n     * Emits a {Transfer} event with `from` set to the zero address.\\n     *\\n     * NOTE: This function is not virtual, {_update} should be overridden instead.\\n     */\\n    function _mint(address account, uint256 value) internal {\\n        if (account == address(0)) {\\n            revert ERC20InvalidReceiver(address(0));\\n        }\\n        _update(address(0), account, value);\\n    }\\n\\n    /**\\n     * @dev Destroys a `value` amount of tokens from `account`, lowering the total supply.\\n     * Relies on the `_update` mechanism.\\n     *\\n     * Emits a {Transfer} event with `to` set to the zero address.\\n     *\\n     * NOTE: This function is not virtual, {_update} should be overridden instead\\n     */\\n    function _burn(address account, uint256 value) internal {\\n        if (account == address(0)) {\\n            revert ERC20InvalidSender(address(0));\\n        }\\n        _update(account, address(0), value);\\n    }\\n\\n    /**\\n     * @dev Sets `value` as the allowance of `spender` over the `owner` s tokens.\\n     *\\n     * This internal function is equivalent to `approve`, and can be used to\\n     * e.g. set automatic allowances for certain subsystems, etc.\\n     *\\n     * Emits an {Approval} event.\\n     *\\n     * Requirements:\\n     *\\n     * - `owner` cannot be the zero address.\\n     * - `spender` cannot be the zero address.\\n     *\\n     * Overrides to this logic should be done to the variant with an additional `bool emitEvent` argument.\\n     */\\n    function _approve(address owner, address spender, uint256 value) internal {\\n        _approve(owner, spender, value, true);\\n    }\\n\\n    /**\\n     * @dev Variant of {_approve} with an optional flag to enable or disable the {Approval} event.\\n     *\\n     * By default (when calling {_approve}) the flag is set to true. On the other hand, approval changes made by\\n     * `_spendAllowance` during the `transferFrom` operation set the flag to false. This saves gas by not emitting any\\n     * `Approval` event during `transferFrom` operations.\\n     *\\n     * Anyone who wishes to continue emitting `Approval` events on the`transferFrom` operation can force the flag to\\n     * true using the following override:\\n     * ```\\n     * function _approve(address owner, address spender, uint256 value, bool) internal virtual override {\\n     *     super._approve(owner, spender, value, true);\\n     * }\\n     * ```\\n     *\\n     * Requirements are the same as {_approve}.\\n     */\\n    function _approve(address owner, address spender, uint256 value, bool emitEvent) internal virtual {\\n        if (owner == address(0)) {\\n            revert ERC20InvalidApprover(address(0));\\n        }\\n        if (spender == address(0)) {\\n            revert ERC20InvalidSpender(address(0));\\n        }\\n        _allowances[owner][spender] = value;\\n        if (emitEvent) {\\n            emit Approval(owner, spender, value);\\n        }\\n    }\\n\\n    /**\\n     * @dev Updates `owner` s allowance for `spender` based on spent `value`.\\n     *\\n     * Does not update the allowance value in case of infinite allowance.\\n     * Revert if not enough allowance is available.\\n     *\\n     * Does not emit an {Approval} event.\\n     */\\n    function _spendAllowance(address owner, address spender, uint256 value) internal virtual {\\n        uint256 currentAllowance = allowance(owner, spender);\\n        if (currentAllowance != type(uint256).max) {\\n            if (currentAllowance < value) {\\n                revert ERC20InsufficientAllowance(spender, currentAllowance, value);\\n            }\\n            unchecked {\\n                _approve(owner, spender, currentAllowance - value, false);\\n            }\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xc3e1fa9d1987f8d349dfb4d6fe93bf2ca014b52ba335cfac30bfe71e357e6f80\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/IERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/IERC20.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC20 standard as defined in the EIP.\\n */\\ninterface IERC20 {\\n    /**\\n     * @dev Emitted when `value` tokens are moved from one account (`from`) to\\n     * another (`to`).\\n     *\\n     * Note that `value` may be zero.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 value);\\n\\n    /**\\n     * @dev Emitted when the allowance of a `spender` for an `owner` is set by\\n     * a call to {approve}. `value` is the new allowance.\\n     */\\n    event Approval(address indexed owner, address indexed spender, uint256 value);\\n\\n    /**\\n     * @dev Returns the value of tokens in existence.\\n     */\\n    function totalSupply() external view returns (uint256);\\n\\n    /**\\n     * @dev Returns the value of tokens owned by `account`.\\n     */\\n    function balanceOf(address account) external view returns (uint256);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from the caller's account to `to`.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transfer(address to, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Returns the remaining number of tokens that `spender` will be\\n     * allowed to spend on behalf of `owner` through {transferFrom}. This is\\n     * zero by default.\\n     *\\n     * This value changes when {approve} or {transferFrom} are called.\\n     */\\n    function allowance(address owner, address spender) external view returns (uint256);\\n\\n    /**\\n     * @dev Sets a `value` amount of tokens as the allowance of `spender` over the\\n     * caller's tokens.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * IMPORTANT: Beware that changing an allowance with this method brings the risk\\n     * that someone may use both the old and the new allowance by unfortunate\\n     * transaction ordering. One possible solution to mitigate this race\\n     * condition is to first reduce the spender's allowance to 0 and set the\\n     * desired value afterwards:\\n     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address spender, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from `from` to `to` using the\\n     * allowance mechanism. `value` is then deducted from the caller's\\n     * allowance.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n}\\n\",\"keccak256\":\"0xc6a8ff0ea489379b61faa647490411b80102578440ab9d84e9a957cc12164e70\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/extensions/IERC20Metadata.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC20} from \\\"../IERC20.sol\\\";\\n\\n/**\\n * @dev Interface for the optional metadata functions from the ERC20 standard.\\n */\\ninterface IERC20Metadata is IERC20 {\\n    /**\\n     * @dev Returns the name of the token.\\n     */\\n    function name() external view returns (string memory);\\n\\n    /**\\n     * @dev Returns the symbol of the token.\\n     */\\n    function symbol() external view returns (string memory);\\n\\n    /**\\n     * @dev Returns the decimals places of the token.\\n     */\\n    function decimals() external view returns (uint8);\\n}\\n\",\"keccak256\":\"0xaa761817f6cd7892fcf158b3c776b34551cde36f48ff9703d53898bc45a94ea2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/ReentrancyGuard.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/ReentrancyGuard.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Contract module that helps prevent reentrant calls to a function.\\n *\\n * Inheriting from `ReentrancyGuard` will make the {nonReentrant} modifier\\n * available, which can be applied to functions to make sure there are no nested\\n * (reentrant) calls to them.\\n *\\n * Note that because there is a single `nonReentrant` guard, functions marked as\\n * `nonReentrant` may not call one another. This can be worked around by making\\n * those functions `private`, and then adding `external` `nonReentrant` entry\\n * points to them.\\n *\\n * TIP: If you would like to learn more about reentrancy and alternative ways\\n * to protect against it, check out our blog post\\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\\n */\\nabstract contract ReentrancyGuard {\\n    // Booleans are more expensive than uint256 or any type that takes up a full\\n    // word because each write operation emits an extra SLOAD to first read the\\n    // slot's contents, replace the bits taken up by the boolean, and then write\\n    // back. This is the compiler's defense against contract upgrades and\\n    // pointer aliasing, and it cannot be disabled.\\n\\n    // The values being non-zero value makes deployment a bit more expensive,\\n    // but in exchange the refund on every call to nonReentrant will be lower in\\n    // amount. Since refunds are capped to a percentage of the total\\n    // transaction's gas, it is best to keep them low in cases like this one, to\\n    // increase the likelihood of the full refund coming into effect.\\n    uint256 private constant NOT_ENTERED = 1;\\n    uint256 private constant ENTERED = 2;\\n\\n    uint256 private _status;\\n\\n    /**\\n     * @dev Unauthorized reentrant call.\\n     */\\n    error ReentrancyGuardReentrantCall();\\n\\n    constructor() {\\n        _status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Prevents a contract from calling itself, directly or indirectly.\\n     * Calling a `nonReentrant` function from another `nonReentrant`\\n     * function is not supported. It is possible to prevent this from happening\\n     * by making the `nonReentrant` function external, and making it call a\\n     * `private` function that does the actual work.\\n     */\\n    modifier nonReentrant() {\\n        _nonReentrantBefore();\\n        _;\\n        _nonReentrantAfter();\\n    }\\n\\n    function _nonReentrantBefore() private {\\n        // On the first call to nonReentrant, _status will be NOT_ENTERED\\n        if (_status == ENTERED) {\\n            revert ReentrancyGuardReentrantCall();\\n        }\\n\\n        // Any calls to nonReentrant after this point will fail\\n        _status = ENTERED;\\n    }\\n\\n    function _nonReentrantAfter() private {\\n        // By storing the original value once again, a refund is triggered (see\\n        // https://eips.ethereum.org/EIPS/eip-2200)\\n        _status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Returns true if the reentrancy guard is currently set to \\\"entered\\\", which indicates there is a\\n     * `nonReentrant` function in the call stack.\\n     */\\n    function _reentrancyGuardEntered() internal view returns (bool) {\\n        return _status == ENTERED;\\n    }\\n}\\n\",\"keccak256\":\"0xf980daa263b661ab8ddee7d4fd833c7da7e7995e2c359ff1f17e67e4112f2236\",\"license\":\"MIT\"},\"contracts/DappToken.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n\\n// Compatible with OpenZeppelin Contracts ^5.0.0\\npragma solidity ^0.8.18;\\n\\nimport {ERC20} from \\\"@openzeppelin/contracts/token/ERC20/ERC20.sol\\\";\\nimport {Ownable} from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\n\\ncontract DappToken is ERC20, Ownable {\\n    constructor(\\n        address initialOwner\\n    ) ERC20(\\\"DApp Token\\\", \\\"DAPP\\\") Ownable(initialOwner) {}\\n\\n    function mint(address to, uint256 amount) public onlyOwner {\\n        _mint(to, amount);\\n    }\\n}\",\"keccak256\":\"0x8a320aa7f1696024b7f71f5c15a98e9e1024386c294fde24b78cc282ed0f3ee2\",\"license\":\"MIT\"},\"contracts/LPToken.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// Compatible with OpenZeppelin Contracts ^5.0.0\\npragma solidity ^0.8.18;\\n\\nimport {ERC20} from \\\"@openzeppelin/contracts/token/ERC20/ERC20.sol\\\";\\nimport {Ownable} from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\n\\ncontract LPToken is ERC20, Ownable {\\n    constructor(\\n        address initialOwner\\n    ) ERC20(\\\"LP Token\\\", \\\"LPT\\\") Ownable(initialOwner) {}\\n\\n    function mint(address to, uint256 amount) public onlyOwner {\\n        _mint(to, amount);\\n    }\\n}\",\"keccak256\":\"0xae50c759158222abf9f90caa5f81d6ebabd886deb92506f7e58de9bc9c4dd34f\",\"license\":\"MIT\"},\"contracts/TokenFarm.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.18;\\n\\nimport \\\"./DappToken.sol\\\";\\nimport \\\"./LPToken.sol\\\";\\nimport \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\nimport \\\"@openzeppelin/contracts/utils/ReentrancyGuard.sol\\\";\\n\\n/**\\n * @title Proportional Token Farm\\n * @notice Una granja de staking donde las recompensas se distribuyen proporcionalmente al total stakeado.\\n */\\ncontract TokenFarm is Ownable, ReentrancyGuard {\\n    //\\n    // Errores personalizados\\n    //\\n    error AmountMustBeGreaterThanZero();\\n    error UserNotStaking();\\n    error BalanceMustBeGreaterThanZero();\\n    error NoRewardsToClaim();\\n\\n    //\\n    // Variables de estado\\n    //\\n    string public name = \\\"Proportional Token Farm\\\";\\n    DappToken public dappToken;\\n    LPToken public lpToken;\\n\\n    uint256 public constant REWARD_PER_BLOCK = 1e18; // Recompensa por bloque (total para todos los usuarios)\\n    uint256 public totalStakingBalance; // Total de tokens en staking\\n\\n    struct Staker {\\n        uint256 stakingBalance; // balance de staking del usuario\\n        uint256 lastCheckpoint; // \\u00faltimo checkpoint del usuario\\n        uint256 pendingRewards; // recompensas pendientes del usuario\\n        bool hasStaked; // true si el usuario ha hecho staking, false si no\\n        bool isStaking; // true si el usuario est\\u00e1 haciendo staking, false si no\\n    }\\n    mapping(address => Staker) public stakers;\\n    address[] public stakersList; // Array to track all stakers\\n\\n    // Eventos\\n    event Deposit(address indexed user, uint256 amount);\\n    event Withdraw(address indexed user, uint256 amount);\\n    event RewardsClaimed(address indexed user, uint256 amount);\\n    event RewardsDistributed(uint256 totalAmount);\\n\\n    // Constructor\\n    constructor(DappToken _dappToken, LPToken _lpToken) Ownable(msg.sender) {\\n        dappToken = _dappToken;\\n        lpToken = _lpToken;\\n    }\\n\\n    /**\\n     * @notice Deposita tokens LP para staking.\\n     * @param _amount Cantidad de tokens LP a depositar.\\n     */\\n    function deposit(uint256 _amount) external nonReentrant {\\n        // Verificar que _amount sea mayor a 0.\\n        if (_amount == 0) revert AmountMustBeGreaterThanZero();\\n\\n        // Transferir tokens LP del usuario a este contrato.\\n        lpToken.transferFrom(msg.sender, address(this), _amount);\\n\\n        // Actualizar el balance de staking del usuario en stakingBalance.\\n        stakers[msg.sender].stakingBalance += _amount;\\n\\n        // Incrementar totalStakingBalance con _amount.\\n        totalStakingBalance += _amount;\\n        // Si el usuario nunca ha hecho staking antes, agregarlo al array stakers y marcar hasStaked como true.\\n        if(!stakers[msg.sender].hasStaked) {\\n            stakers[msg.sender].hasStaked = true;\\n            stakersList.push(msg.sender);\\n        }\\n\\n        // Actualizar isStaking del usuario a true.\\n        stakers[msg.sender].isStaking = true;\\n        // Si checkpoints del usuario est\\u00e1 vac\\u00edo, inicializarlo con el n\\u00famero de bloque actual.\\n        if (stakers[msg.sender].lastCheckpoint == 0) {\\n            stakers[msg.sender].lastCheckpoint = block.number;\\n        }\\n        // Llamar a distributeRewards para calcular y actualizar las recompensas pendientes.\\n        distributeRewards(msg.sender);\\n\\n        // Emitir un evento de dep\\u00f3sito.\\n        emit Deposit(msg.sender, _amount);\\n    }\\n\\n    /**\\n     * @notice Retira todos los tokens LP en staking.\\n     */\\n    function withdraw() external nonReentrant {\\n        // Verificar que el usuario est\\u00e1 haciendo staking (isStaking == true).\\n        if (!stakers[msg.sender].isStaking) revert UserNotStaking();\\n\\n        // Obtener el balance de staking del usuario.\\n        uint256 balance = stakers[msg.sender].stakingBalance;\\n\\n        // Verificar que el balance de staking sea mayor a 0.\\n        if (balance == 0) revert BalanceMustBeGreaterThanZero();\\n\\n        // Llamar a distributeRewards para calcular y actualizar las recompensas pendientes antes de restablecer el balance.\\n        distributeRewards(msg.sender);\\n\\n        // Restablecer stakingBalance del usuario a 0.\\n        stakers[msg.sender].stakingBalance = 0;\\n        // Reducir totalStakingBalance en el balance que se est\\u00e1 retirando.\\n        totalStakingBalance -= balance;\\n        // Actualizar isStaking del usuario a false.\\n        stakers[msg.sender].isStaking = false;\\n        // Transferir los tokens LP de vuelta al usuario.\\n        lpToken.transfer(msg.sender, balance);\\n\\n        // Emitir un evento de retiro.\\n        emit Withdraw(msg.sender, balance);\\n    }\\n\\n    /**\\n     * @notice Reclama recompensas pendientes.\\n     */\\n    function claimRewards() external nonReentrant {\\n        // Obtener el monto de recompensas pendientes del usuario desde pendingRewards.\\n        uint256 pendingAmount = stakers[msg.sender].pendingRewards;\\n        // Verificar que el monto de recompensas pendientes sea mayor a 0.\\n        if (pendingAmount == 0) revert NoRewardsToClaim();\\n        // Restablecer las recompensas pendientes del usuario a 0.\\n        stakers[msg.sender].pendingRewards = 0;\\n        // Llamar a la funci\\u00f3n de acu\\u00f1aci\\u00f3n (mint) en el contrato DappToken para transferir las recompensas al usuario.\\n        dappToken.mint(msg.sender, pendingAmount);\\n\\n        // Emitir un evento de reclamo de recompensas.\\n        emit RewardsClaimed(msg.sender, pendingAmount);\\n    }\\n\\n    /**\\n     * @notice Distribuye recompensas a todos los usuarios en staking.\\n     */\\n    function distributeRewardsAll() external onlyOwner {\\n        // Iterar sobre todos los usuarios en staking almacenados en el array stakersList.\\n        uint256 stakersLength = stakersList.length;\\n        for (uint256 i = 0; i < stakersLength; i++) {\\n            address staker = stakersList[i];\\n            // Para cada usuario, si est\\u00e1n haciendo staking (isStaking == true), llamar a distributeRewards.\\n            if (stakers[staker].isStaking) {\\n                distributeRewards(staker);\\n            }\\n        }\\n\\n        // Emitir un evento indicando que las recompensas han sido distribuidas.\\n        emit RewardsDistributed(totalStakingBalance);\\n    }\\n\\n    /**\\n     * @notice Calcula y distribuye las recompensas proporcionalmente al staking total.\\n     * @dev La funci\\u00f3n toma en cuenta el porcentaje de tokens que cada usuario tiene en staking con respecto\\n     *      al total de tokens en staking (`totalStakingBalance`).\\n     *\\n     * Funcionamiento:\\n     * 1. Se calcula la cantidad de bloques transcurridos desde el \\u00faltimo checkpoint del usuario.\\n     * 2. Se calcula la participaci\\u00f3n proporcional del usuario:\\n     *    share = stakingBalance[beneficiary] / totalStakingBalance\\n     * 3. Las recompensas para el usuario se determinan multiplicando su participaci\\u00f3n proporcional\\n     *    por las recompensas por bloque (`REWARD_PER_BLOCK`) y los bloques transcurridos:\\n     *    reward = REWARD_PER_BLOCK * blocksPassed * share\\n     * 4. Se acumulan las recompensas calculadas en `pendingRewards[beneficiary]`.\\n     * 5. Se actualiza el checkpoint del usuario al bloque actual.\\n     *\\n     * Ejemplo Pr\\u00e1ctico:\\n     * - Supongamos que:\\n     *    Usuario A ha stakeado 100 tokens.\\n     *    Usuario B ha stakeado 300 tokens.\\n     *    Total de staking (`totalStakingBalance`) = 400 tokens.\\n     *    `REWARD_PER_BLOCK` = 1e18 (1 token total por bloque).\\n     *    Han transcurrido 10 bloques desde el \\u00faltimo checkpoint.\\n     *\\n     * C\\u00e1lculo:\\n     * - Participaci\\u00f3n de Usuario A:\\n     *   shareA = 100 / 400 = 0.25 (25%)\\n     *   rewardA = 1e18 * 10 * 0.25 = 2.5e18 (2.5 tokens).\\n     *\\n     * - Participaci\\u00f3n de Usuario B:\\n     *   shareB = 300 / 400 = 0.75 (75%)\\n     *   rewardB = 1e18 * 10 * 0.75 = 7.5e18 (7.5 tokens).\\n     *\\n     * Resultado:\\n     * - Usuario A acumula 2.5e18 en `pendingRewards`.\\n     * - Usuario B acumula 7.5e18 en `pendingRewards`.\\n     *\\n     * Nota:\\n     * Este sistema asegura que las recompensas se distribuyan proporcionalmente y de manera justa\\n     * entre todos los usuarios en funci\\u00f3n de su contribuci\\u00f3n al staking total.\\n     */\\n    function distributeRewards(address beneficiary) private {\\n        // Obtener el \\u00faltimo checkpoint del usuario desde checkpoints.\\n        uint256 lastCheckpoint = stakers[beneficiary].lastCheckpoint;\\n\\n        // Verificar que el n\\u00famero de bloque actual sea mayor al checkpoint y que totalStakingBalance sea mayor a 0.\\n        if (block.number <= lastCheckpoint || totalStakingBalance == 0) {\\n            return;\\n        }\\n\\n        // Calcular la cantidad de bloques transcurridos desde el \\u00faltimo checkpoint.\\n        uint256 blocksPassed = block.number - lastCheckpoint;\\n\\n        // Calcular la proporci\\u00f3n del staking del usuario en relaci\\u00f3n al total staking (stakingBalance[beneficiary] / totalStakingBalance).\\n        // Nota: Para mantener precisi\\u00f3n, guardamos el numerador sin dividir a\\u00fan\\n        uint256 stakingPercentage = stakers[beneficiary].stakingBalance;\\n\\n        // Calcular las recompensas del usuario multiplicando la proporci\\u00f3n por REWARD_PER_BLOCK y los bloques transcurridos.\\n        uint256 reward = (stakingPercentage * REWARD_PER_BLOCK * blocksPassed) / totalStakingBalance;\\n\\n        // Actualizar las recompensas pendientes del usuario en pendingRewards.\\n        stakers[beneficiary].pendingRewards += reward;\\n\\n        // Actualizar el checkpoint del usuario al bloque actual.\\n        stakers[beneficiary].lastCheckpoint = block.number;\\n    }\\n}\",\"keccak256\":\"0xed15f35896e6705f4738578aa1df62c26bc56beef563b534e96b8ea5fcddb5a8\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60c0604052601760809081527f50726f706f7274696f6e616c20546f6b656e204661726d00000000000000000060a0526002906200003e9082620001cd565b503480156200004c57600080fd5b5060405162000eb738038062000eb78339810160408190526200006f91620002b2565b33806200009657604051631e4fbdf760e01b81526000600482015260240160405180910390fd5b620000a181620000d8565b5060018055600380546001600160a01b039384166001600160a01b03199182161790915560048054929093169116179055620002f1565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b634e487b7160e01b600052604160045260246000fd5b600181811c908216806200015357607f821691505b6020821081036200017457634e487b7160e01b600052602260045260246000fd5b50919050565b601f821115620001c857600081815260208120601f850160051c81016020861015620001a35750805b601f850160051c820191505b81811015620001c457828155600101620001af565b5050505b505050565b81516001600160401b03811115620001e957620001e962000128565b6200020181620001fa84546200013e565b846200017a565b602080601f831160018114620002395760008415620002205750858301515b600019600386901b1c1916600185901b178555620001c4565b600085815260208120601f198616915b828110156200026a5788860151825594840194600190910190840162000249565b5085821015620002895787850151600019600388901b60f8161c191681555b5050505050600190811b01905550565b6001600160a01b0381168114620002af57600080fd5b50565b60008060408385031215620002c657600080fd5b8251620002d38162000299565b6020840151909250620002e68162000299565b809150509250929050565b610bb680620003016000396000f3fe608060405234801561001057600080fd5b50600436106100ea5760003560e01c80638da5cb5b1161008c578063b6b55f2511610066578063b6b55f2514610213578063db03e22714610226578063e766c8351461022e578063f2fde38b1461023757600080fd5b80638da5cb5b146101785780639168ae7214610189578063975532dc146101f657600080fd5b80633ccfd60b116100c85780633ccfd60b146101425780635eb186f81461014a5780635fcbd2851461015d578063715018a61461017057600080fd5b806306fdde03146100ef57806331509d4a1461010d578063372500ab14610138575b600080fd5b6100f761024a565b60405161010491906109e3565b60405180910390f35b61012061011b366004610a31565b6102d8565b6040516001600160a01b039091168152602001610104565b610140610302565b005b6101406103fa565b600354610120906001600160a01b031681565b600454610120906001600160a01b031681565b610140610561565b6000546001600160a01b0316610120565b6101ca610197366004610a4a565b60066020526000908152604090208054600182015460028301546003909301549192909160ff8082169161010090041685565b60408051958652602086019490945292840191909152151560608301521515608082015260a001610104565b610205670de0b6b3a764000081565b604051908152602001610104565b610140610221366004610a31565b610573565b61014061075b565b61020560055481565b610140610245366004610a4a565b61081a565b6002805461025790610a7a565b80601f016020809104026020016040519081016040528092919081815260200182805461028390610a7a565b80156102d05780601f106102a5576101008083540402835291602001916102d0565b820191906000526020600020905b8154815290600101906020018083116102b357829003601f168201915b505050505081565b600781815481106102e857600080fd5b6000918252602090912001546001600160a01b0316905081565b61030a61085a565b336000908152600660205260408120600201549081900361033e576040516373380d9960e01b815260040160405180910390fd5b336000818152600660205260408082206002019190915560035490516340c10f1960e01b81526004810192909252602482018390526001600160a01b0316906340c10f1990604401600060405180830381600087803b1580156103a057600080fd5b505af11580156103b4573d6000803e3d6000fd5b50506040518381523392507ffc30cddea38e2bf4d6ea7d3f9ed3b6ad7f176419f4963bd81318067a4aee73fe91506020015b60405180910390a2506103f860018055565b565b61040261085a565b33600090815260066020526040902060030154610100900460ff1661043a5760405163f7e530ad60e01b815260040160405180910390fd5b336000908152600660205260408120549081900361046b5760405163577df1a560e11b815260040160405180910390fd5b61047433610884565b33600090815260066020526040812081905560058054839290610498908490610aca565b90915550503360008181526006602052604090819020600301805461ff001916905560048054915163a9059cbb60e01b815290810192909252602482018390526001600160a01b03169063a9059cbb906044016020604051808303816000875af115801561050a573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061052e9190610ae3565b5060405181815233907f884edad9ce6fa2440d8a54cc123490eb96d2768479d49ff9c7366125a9424364906020016103e6565b610569610966565b6103f86000610993565b61057b61085a565b8060000361059c57604051635e85ae7360e01b815260040160405180910390fd5b600480546040516323b872dd60e01b81523392810192909252306024830152604482018390526001600160a01b0316906323b872dd906064016020604051808303816000875af11580156105f4573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906106189190610ae3565b503360009081526006602052604081208054839290610638908490610b05565b9250508190555080600560008282546106519190610b05565b90915550503360009081526006602052604090206003015460ff166106d057336000818152600660205260408120600301805460ff191660019081179091556007805491820181559091527fa66cc928b5edb82af9bd49922954155ab7b0942694bea4ce44661d9a8736c6880180546001600160a01b03191690911790555b33600090815260066020526040812060038101805461ff00191661010017905560010154900361071157336000908152600660205260409020436001909101555b61071a33610884565b60405181815233907fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c9060200160405180910390a261075860018055565b50565b610763610966565b60075460005b818110156107db5760006007828154811061078657610786610b18565b60009182526020808320909101546001600160a01b0316808352600690915260409091206003015490915060ff61010090910416156107c8576107c881610884565b50806107d381610b2e565b915050610769565b507f6d1c76d614228b523baa4dcd9539e2c713b54ff4ab3ff2d1627e7f6cd32be44260055460405161080f91815260200190565b60405180910390a150565b610822610966565b6001600160a01b03811661085157604051631e4fbdf760e01b8152600060048201526024015b60405180910390fd5b61075881610993565b60026001540361087d57604051633ee5aeb560e01b815260040160405180910390fd5b6002600155565b6001600160a01b03811660009081526006602052604090206001015443811015806108af5750600554155b156108b8575050565b60006108c48243610aca565b6001600160a01b03841660009081526006602052604081205460055492935091836108f7670de0b6b3a764000085610b47565b6109019190610b47565b61090b9190610b5e565b6001600160a01b03861660009081526006602052604081206002018054929350839290919061093b908490610b05565b9091555050506001600160a01b03909316600090815260066020526040902043600190910155505050565b6000546001600160a01b031633146103f85760405163118cdaa760e01b8152336004820152602401610848565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b600060208083528351808285015260005b81811015610a10578581018301518582016040015282016109f4565b506000604082860101526040601f19601f8301168501019250505092915050565b600060208284031215610a4357600080fd5b5035919050565b600060208284031215610a5c57600080fd5b81356001600160a01b0381168114610a7357600080fd5b9392505050565b600181811c90821680610a8e57607f821691505b602082108103610aae57634e487b7160e01b600052602260045260246000fd5b50919050565b634e487b7160e01b600052601160045260246000fd5b81810381811115610add57610add610ab4565b92915050565b600060208284031215610af557600080fd5b81518015158114610a7357600080fd5b80820180821115610add57610add610ab4565b634e487b7160e01b600052603260045260246000fd5b600060018201610b4057610b40610ab4565b5060010190565b8082028115828204841417610add57610add610ab4565b600082610b7b57634e487b7160e01b600052601260045260246000fd5b50049056fea2646970667358221220979a798a9a26b222e2bf75e7b46af41a9f7f4971271f7c4ae027ef35aeee46d464736f6c63430008140033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100ea5760003560e01c80638da5cb5b1161008c578063b6b55f2511610066578063b6b55f2514610213578063db03e22714610226578063e766c8351461022e578063f2fde38b1461023757600080fd5b80638da5cb5b146101785780639168ae7214610189578063975532dc146101f657600080fd5b80633ccfd60b116100c85780633ccfd60b146101425780635eb186f81461014a5780635fcbd2851461015d578063715018a61461017057600080fd5b806306fdde03146100ef57806331509d4a1461010d578063372500ab14610138575b600080fd5b6100f761024a565b60405161010491906109e3565b60405180910390f35b61012061011b366004610a31565b6102d8565b6040516001600160a01b039091168152602001610104565b610140610302565b005b6101406103fa565b600354610120906001600160a01b031681565b600454610120906001600160a01b031681565b610140610561565b6000546001600160a01b0316610120565b6101ca610197366004610a4a565b60066020526000908152604090208054600182015460028301546003909301549192909160ff8082169161010090041685565b60408051958652602086019490945292840191909152151560608301521515608082015260a001610104565b610205670de0b6b3a764000081565b604051908152602001610104565b610140610221366004610a31565b610573565b61014061075b565b61020560055481565b610140610245366004610a4a565b61081a565b6002805461025790610a7a565b80601f016020809104026020016040519081016040528092919081815260200182805461028390610a7a565b80156102d05780601f106102a5576101008083540402835291602001916102d0565b820191906000526020600020905b8154815290600101906020018083116102b357829003601f168201915b505050505081565b600781815481106102e857600080fd5b6000918252602090912001546001600160a01b0316905081565b61030a61085a565b336000908152600660205260408120600201549081900361033e576040516373380d9960e01b815260040160405180910390fd5b336000818152600660205260408082206002019190915560035490516340c10f1960e01b81526004810192909252602482018390526001600160a01b0316906340c10f1990604401600060405180830381600087803b1580156103a057600080fd5b505af11580156103b4573d6000803e3d6000fd5b50506040518381523392507ffc30cddea38e2bf4d6ea7d3f9ed3b6ad7f176419f4963bd81318067a4aee73fe91506020015b60405180910390a2506103f860018055565b565b61040261085a565b33600090815260066020526040902060030154610100900460ff1661043a5760405163f7e530ad60e01b815260040160405180910390fd5b336000908152600660205260408120549081900361046b5760405163577df1a560e11b815260040160405180910390fd5b61047433610884565b33600090815260066020526040812081905560058054839290610498908490610aca565b90915550503360008181526006602052604090819020600301805461ff001916905560048054915163a9059cbb60e01b815290810192909252602482018390526001600160a01b03169063a9059cbb906044016020604051808303816000875af115801561050a573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061052e9190610ae3565b5060405181815233907f884edad9ce6fa2440d8a54cc123490eb96d2768479d49ff9c7366125a9424364906020016103e6565b610569610966565b6103f86000610993565b61057b61085a565b8060000361059c57604051635e85ae7360e01b815260040160405180910390fd5b600480546040516323b872dd60e01b81523392810192909252306024830152604482018390526001600160a01b0316906323b872dd906064016020604051808303816000875af11580156105f4573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906106189190610ae3565b503360009081526006602052604081208054839290610638908490610b05565b9250508190555080600560008282546106519190610b05565b90915550503360009081526006602052604090206003015460ff166106d057336000818152600660205260408120600301805460ff191660019081179091556007805491820181559091527fa66cc928b5edb82af9bd49922954155ab7b0942694bea4ce44661d9a8736c6880180546001600160a01b03191690911790555b33600090815260066020526040812060038101805461ff00191661010017905560010154900361071157336000908152600660205260409020436001909101555b61071a33610884565b60405181815233907fe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c9060200160405180910390a261075860018055565b50565b610763610966565b60075460005b818110156107db5760006007828154811061078657610786610b18565b60009182526020808320909101546001600160a01b0316808352600690915260409091206003015490915060ff61010090910416156107c8576107c881610884565b50806107d381610b2e565b915050610769565b507f6d1c76d614228b523baa4dcd9539e2c713b54ff4ab3ff2d1627e7f6cd32be44260055460405161080f91815260200190565b60405180910390a150565b610822610966565b6001600160a01b03811661085157604051631e4fbdf760e01b8152600060048201526024015b60405180910390fd5b61075881610993565b60026001540361087d57604051633ee5aeb560e01b815260040160405180910390fd5b6002600155565b6001600160a01b03811660009081526006602052604090206001015443811015806108af5750600554155b156108b8575050565b60006108c48243610aca565b6001600160a01b03841660009081526006602052604081205460055492935091836108f7670de0b6b3a764000085610b47565b6109019190610b47565b61090b9190610b5e565b6001600160a01b03861660009081526006602052604081206002018054929350839290919061093b908490610b05565b9091555050506001600160a01b03909316600090815260066020526040902043600190910155505050565b6000546001600160a01b031633146103f85760405163118cdaa760e01b8152336004820152602401610848565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b600060208083528351808285015260005b81811015610a10578581018301518582016040015282016109f4565b506000604082860101526040601f19601f8301168501019250505092915050565b600060208284031215610a4357600080fd5b5035919050565b600060208284031215610a5c57600080fd5b81356001600160a01b0381168114610a7357600080fd5b9392505050565b600181811c90821680610a8e57607f821691505b602082108103610aae57634e487b7160e01b600052602260045260246000fd5b50919050565b634e487b7160e01b600052601160045260246000fd5b81810381811115610add57610add610ab4565b92915050565b600060208284031215610af557600080fd5b81518015158114610a7357600080fd5b80820180821115610add57610add610ab4565b634e487b7160e01b600052603260045260246000fd5b600060018201610b4057610b40610ab4565b5060010190565b8082028115828204841417610add57610add610ab4565b600082610b7b57634e487b7160e01b600052601260045260246000fd5b50049056fea2646970667358221220979a798a9a26b222e2bf75e7b46af41a9f7f4971271f7c4ae027ef35aeee46d464736f6c63430008140033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ],
+      "ReentrancyGuardReentrantCall()": [
+        {
+          "details": "Unauthorized reentrant call."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "deposit(uint256)": {
+        "params": {
+          "_amount": "Cantidad de tokens LP a depositar."
+        }
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "title": "Proportional Token Farm",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "claimRewards()": {
+        "notice": "Reclama recompensas pendientes."
+      },
+      "deposit(uint256)": {
+        "notice": "Deposita tokens LP para staking."
+      },
+      "distributeRewardsAll()": {
+        "notice": "Distribuye recompensas a todos los usuarios en staking."
+      },
+      "withdraw()": {
+        "notice": "Retira todos los tokens LP en staking."
+      }
+    },
+    "notice": "Una granja de staking donde las recompensas se distribuyen proporcionalmente al total stakeado.",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 944,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "_status",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1102,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "name",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_string_storage"
+      },
+      {
+        "astId": 1105,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "dappToken",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_contract(DappToken)1041"
+      },
+      {
+        "astId": 1108,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "lpToken",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_contract(LPToken)1080"
+      },
+      {
+        "astId": 1113,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "totalStakingBalance",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1129,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "stakers",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_mapping(t_address,t_struct(Staker)1124_storage)"
+      },
+      {
+        "astId": 1132,
+        "contract": "contracts/TokenFarm.sol:TokenFarm",
+        "label": "stakersList",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_array(t_address)dyn_storage"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_address)dyn_storage": {
+        "base": "t_address",
+        "encoding": "dynamic_array",
+        "label": "address[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_contract(DappToken)1041": {
+        "encoding": "inplace",
+        "label": "contract DappToken",
+        "numberOfBytes": "20"
+      },
+      "t_contract(LPToken)1080": {
+        "encoding": "inplace",
+        "label": "contract LPToken",
+        "numberOfBytes": "20"
+      },
+      "t_mapping(t_address,t_struct(Staker)1124_storage)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => struct TokenFarm.Staker)",
+        "numberOfBytes": "32",
+        "value": "t_struct(Staker)1124_storage"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_struct(Staker)1124_storage": {
+        "encoding": "inplace",
+        "label": "struct TokenFarm.Staker",
+        "members": [
+          {
+            "astId": 1115,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "stakingBalance",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1117,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "lastCheckpoint",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1119,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "pendingRewards",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1121,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "hasStaked",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_bool"
+          },
+          {
+            "astId": 1123,
+            "contract": "contracts/TokenFarm.sol:TokenFarm",
+            "label": "isStaking",
+            "offset": 1,
+            "slot": "3",
+            "type": "t_bool"
+          }
+        ],
+        "numberOfBytes": "128"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
