@@ -29,12 +29,15 @@ contract TokenFarm is Ownable, ReentrancyGuard {
     uint256 public constant REWARD_PER_BLOCK = 1e18; // Recompensa por bloque (total para todos los usuarios)
     uint256 public totalStakingBalance; // Total de tokens en staking
 
-    address[] public stakers;
-    mapping(address => uint256) public stakingBalance;
-    mapping(address => uint256) public checkpoints;
-    mapping(address => uint256) public pendingRewards;
-    mapping(address => bool) public hasStaked;
-    mapping(address => bool) public isStaking;
+    struct Staker {
+        uint256 stakingBalance; // balance de staking del usuario
+        uint256 lastCheckpoint; // último checkpoint del usuario
+        uint256 pendingRewards; // recompensas pendientes del usuario
+        bool hasStaked; // true si el usuario ha hecho staking, false si no
+        bool isStaking; // true si el usuario está haciendo staking, false si no
+    }
+    mapping(address => Staker) public stakers;
+    address[] public stakersList; // Array to track all stakers
 
     // Eventos
     event Deposit(address indexed user, uint256 amount);
@@ -60,22 +63,21 @@ contract TokenFarm is Ownable, ReentrancyGuard {
         lpToken.transferFrom(msg.sender, address(this), _amount);
 
         // Actualizar el balance de staking del usuario en stakingBalance.
-        stakingBalance[msg.sender] += _amount;
+        stakers[msg.sender].stakingBalance += _amount;
 
         // Incrementar totalStakingBalance con _amount.
         totalStakingBalance += _amount;
         // Si el usuario nunca ha hecho staking antes, agregarlo al array stakers y marcar hasStaked como true.
-
-        if(!hasStaked[msg.sender] ) {
-            stakers.push(msg.sender);
-            hasStaked[msg.sender] = true;
+        if(!stakers[msg.sender].hasStaked) {
+            stakers[msg.sender].hasStaked = true;
+            stakersList.push(msg.sender);
         }
 
         // Actualizar isStaking del usuario a true.
-        isStaking[msg.sender] = true;
+        stakers[msg.sender].isStaking = true;
         // Si checkpoints del usuario está vacío, inicializarlo con el número de bloque actual.
-        if (checkpoints[msg.sender] == 0) {
-            checkpoints[msg.sender] = block.number;
+        if (stakers[msg.sender].lastCheckpoint == 0) {
+            stakers[msg.sender].lastCheckpoint = block.number;
         }
         // Llamar a distributeRewards para calcular y actualizar las recompensas pendientes.
         distributeRewards(msg.sender);
@@ -89,10 +91,10 @@ contract TokenFarm is Ownable, ReentrancyGuard {
      */
     function withdraw() external nonReentrant {
         // Verificar que el usuario está haciendo staking (isStaking == true).
-        if (!isStaking[msg.sender]) revert UserNotStaking();
+        if (!stakers[msg.sender].isStaking) revert UserNotStaking();
 
         // Obtener el balance de staking del usuario.
-        uint256 balance = stakingBalance[msg.sender];
+        uint256 balance = stakers[msg.sender].stakingBalance;
 
         // Verificar que el balance de staking sea mayor a 0.
         if (balance == 0) revert BalanceMustBeGreaterThanZero();
@@ -101,11 +103,11 @@ contract TokenFarm is Ownable, ReentrancyGuard {
         distributeRewards(msg.sender);
 
         // Restablecer stakingBalance del usuario a 0.
-        stakingBalance[msg.sender] = 0;
+        stakers[msg.sender].stakingBalance = 0;
         // Reducir totalStakingBalance en el balance que se está retirando.
         totalStakingBalance -= balance;
         // Actualizar isStaking del usuario a false.
-        isStaking[msg.sender] = false;
+        stakers[msg.sender].isStaking = false;
         // Transferir los tokens LP de vuelta al usuario.
         lpToken.transfer(msg.sender, balance);
 
@@ -118,11 +120,11 @@ contract TokenFarm is Ownable, ReentrancyGuard {
      */
     function claimRewards() external nonReentrant {
         // Obtener el monto de recompensas pendientes del usuario desde pendingRewards.
-        uint256 pendingAmount = pendingRewards[msg.sender];
+        uint256 pendingAmount = stakers[msg.sender].pendingRewards;
         // Verificar que el monto de recompensas pendientes sea mayor a 0.
         if (pendingAmount == 0) revert NoRewardsToClaim();
         // Restablecer las recompensas pendientes del usuario a 0.
-        pendingRewards[msg.sender] = 0;
+        stakers[msg.sender].pendingRewards = 0;
         // Llamar a la función de acuñación (mint) en el contrato DappToken para transferir las recompensas al usuario.
         dappToken.mint(msg.sender, pendingAmount);
 
@@ -134,12 +136,12 @@ contract TokenFarm is Ownable, ReentrancyGuard {
      * @notice Distribuye recompensas a todos los usuarios en staking.
      */
     function distributeRewardsAll() external onlyOwner {
-        // Iterar sobre todos los usuarios en staking almacenados en el array stakers.
-        uint256 stakersLength = stakers.length;
+        // Iterar sobre todos los usuarios en staking almacenados en el array stakersList.
+        uint256 stakersLength = stakersList.length;
         for (uint256 i = 0; i < stakersLength; i++) {
-            address staker = stakers[i];
+            address staker = stakersList[i];
             // Para cada usuario, si están haciendo staking (isStaking == true), llamar a distributeRewards.
-            if (isStaking[staker]) {
+            if (stakers[staker].isStaking) {
                 distributeRewards(staker);
             }
         }
@@ -190,7 +192,7 @@ contract TokenFarm is Ownable, ReentrancyGuard {
      */
     function distributeRewards(address beneficiary) private {
         // Obtener el último checkpoint del usuario desde checkpoints.
-        uint256 lastCheckpoint = checkpoints[beneficiary];
+        uint256 lastCheckpoint = stakers[beneficiary].lastCheckpoint;
 
         // Verificar que el número de bloque actual sea mayor al checkpoint y que totalStakingBalance sea mayor a 0.
         if (block.number <= lastCheckpoint || totalStakingBalance == 0) {
@@ -202,15 +204,15 @@ contract TokenFarm is Ownable, ReentrancyGuard {
 
         // Calcular la proporción del staking del usuario en relación al total staking (stakingBalance[beneficiary] / totalStakingBalance).
         // Nota: Para mantener precisión, guardamos el numerador sin dividir aún
-        uint256 stakingPercentage = stakingBalance[beneficiary];
+        uint256 stakingPercentage = stakers[beneficiary].stakingBalance;
 
         // Calcular las recompensas del usuario multiplicando la proporción por REWARD_PER_BLOCK y los bloques transcurridos.
         uint256 reward = (stakingPercentage * REWARD_PER_BLOCK * blocksPassed) / totalStakingBalance;
 
         // Actualizar las recompensas pendientes del usuario en pendingRewards.
-        pendingRewards[beneficiary] += reward;
+        stakers[beneficiary].pendingRewards += reward;
 
         // Actualizar el checkpoint del usuario al bloque actual.
-        checkpoints[beneficiary] = block.number;
+        stakers[beneficiary].lastCheckpoint = block.number;
     }
 }
